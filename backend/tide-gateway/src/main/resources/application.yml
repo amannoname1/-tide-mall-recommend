@@ -1,0 +1,54 @@
+server:
+  # 默认 8090（不是 8080）。
+  # 原因：8080 是 Spring Boot 默认端口，极易与本机其它项目冲突
+  # （实测 IDEA 里的 qk-management 就占用了 8080，导致网关绑定失败、
+  #   前端请求全部被对方 Security 拦截并返回 401，表现为"登录已过期"）。
+  # 需要换回 8080 时用环境变量覆盖：SERVER_PORT=8080
+  port: ${SERVER_PORT:8090}
+
+spring:
+  application:
+    name: tide-gateway
+  cloud:
+    nacos:
+      discovery:
+        server-addr: ${NACOS_ADDR:localhost:8848}
+        # 默认关闭注册：未部署 Nacos 时客户端会持续重连并打印 ERROR 堆栈。
+        # 需要演示服务发现（lb:// 负载均衡）时用 NACOS_ENABLED=true 打开。
+        register-enabled: ${NACOS_ENABLED:false}
+        enabled: ${NACOS_ENABLED:false}
+        # 注册失败不阻断启动：Nacos 未就绪时网关仍可启动
+        fail-fast: false
+    gateway:
+      discovery:
+        locator:
+          enabled: false
+      httpclient:
+        connect-timeout: 3000
+        response-timeout: 10s
+      routes:
+        - id: tide-user
+          uri: lb://tide-user
+          predicates:
+            - Path=/api/user/**,/api/message/**,/api/chat/**,/api/ai/**,/api/admin/user/**,/api/friend/**,/api/post/**
+        - id: tide-product
+          uri: lb://tide-product
+          predicates:
+            - Path=/api/product/**,/api/drop/**,/api/cert/**,/api/trade/**,/api/size/**,/api/listing/**,/api/shop/**,/api/shop-apply/**,/api/merchant/**,/api/enterprise/**
+        - id: tide-order
+          uri: lb://tide-order
+          predicates:
+            - Path=/api/order/**,/api/favorite/**,/api/admin/order/**,/api/stats/**,/api/review/**,/api/logistics/**,/api/coupon/**,/api/address/**
+        - id: tide-recommend
+          uri: lb://tide-recommend
+          predicates:
+            - Path=/api/recommend/**
+
+# 网关 JWT 校验密钥（与 tide-user 的 JwtUtil 保持一致，可用环境变量覆盖）
+jwt:
+  secret: ${JWT_SECRET:tide-mall-jwt-secret-key-2026-springcloud-recommend}
+
+logging:
+  level:
+    org.springframework.cloud.gateway: info
+    com.alibaba.nacos: warn

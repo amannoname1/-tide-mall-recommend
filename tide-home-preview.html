@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>TIDE 潮流商城 · 首页原型</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --ink: #181714;
+      --paper: #f1ede5;
+      --gold: #edb64e;
+      --muted: #aea89b;
+      --line: #454138;
+      font-family: "Instrument Sans", "Microsoft YaHei", sans-serif;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { margin: 0; background: var(--ink); color: var(--paper); }
+    a { color: inherit; text-decoration: none; }
+    img { display: block; width: 100%; }
+    button { font: inherit; cursor: pointer; }
+    :focus-visible { outline: 2px solid var(--gold); outline-offset: 4px; }
+    .frame { width: min(100% - 80px, 1320px); margin-inline: auto; }
+    .preview {
+      padding: 8px 20px;
+      color: #342a1a;
+      background: #dfd6c3;
+      text-align: center;
+      font-size: 12px;
+      letter-spacing: .04em;
+    }
+    .header { border-bottom: 1px solid var(--line); }
+    .header .frame { min-height: 72px; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+    .wordmark { font: 900 36px/.9 "Archivo Black", "Arial Black", sans-serif; letter-spacing: -.1em; padding-right: .1em; }
+    .nav { display: flex; flex-wrap: wrap; gap: 24px; font-size: 14px; }
+    .nav a:hover { color: var(--gold); }
+    .nav a { padding-block: 8px; }
+    .hero { display: grid; grid-template-columns: .9fr 1.1fr; margin-top: 24px; background: #23211c; }
+    .hero-copy { padding: clamp(26px, 6vw, 86px); align-self: center; }
+    .kicker, .meta { font-size: 13px; letter-spacing: .12em; }
+    .kicker { margin: 0 0 18px; color: var(--gold); }
+    h1, h2, h3, p { margin-top: 0; }
+    h1 { margin-bottom: 18px; font-size: clamp(48px, 7.4vw, 106px); line-height: .99; letter-spacing: -.08em; }
+    .hero-copy > p:not(.kicker) { font-size: 17px; line-height: 1.7; color: #d4ccbb; margin-bottom: 28px; }
+    .action {
+      display: inline-flex;
+      justify-content: space-between;
+      gap: 32px;
+      align-items: center;
+      min-height: 47px;
+      padding: 0 16px;
+      background: var(--gold);
+      color: #16120e;
+      font-size: 14px;
+      font-weight: 700;
+    }
+    .action:hover { background: #f4c971; }
+    .hero-image { position: relative; min-height: 440px; }
+    .hero-image img { position: absolute; height: 100%; object-fit: cover; object-position: 50% 40%; }
+    .entry-strip { display: grid; grid-template-columns: 1fr 1fr; border-bottom: 1px solid var(--line); }
+    .entry-strip a { display: flex; gap: 10px 18px; flex-wrap: wrap; align-items: baseline; padding: 17px 0; }
+    .entry-strip a + a { border-left: 1px solid var(--line); padding-left: 24px; }
+    .entry-strip strong { font-size: 16px; }
+    .entry-strip span { color: var(--muted); font-size: 13px; }
+    .entry-strip a:hover strong { color: var(--gold); }
+    .section { margin-top: 64px; scroll-margin-top: 24px; }
+    .section-head { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 16px; margin-bottom: 20px; }
+    h2 { font-size: clamp(30px, 4vw, 48px); letter-spacing: -.06em; margin-bottom: 0; }
+    .filters { display: flex; gap: 8px; flex-wrap: wrap; }
+    .filters button {
+      min-height: 42px;
+      padding: 0 12px;
+      border: 1px solid var(--line);
+      background: transparent;
+      color: var(--paper);
+      font-size: 14px;
+    }
+    .filters button[aria-pressed="true"] { background: var(--paper); border-color: var(--paper); color: var(--ink); }
+    .products { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
+    [hidden] { display: none !important; }
+    .product-picture { background: #211f1b; aspect-ratio: 4 / 5; }
+    .product-picture img { height: 100%; object-fit: contain; }
+    .product { min-width: 0; }
+    .product .meta { margin: 13px 0 5px; color: var(--muted); letter-spacing: .02em; }
+    .product h3 { font-size: 15px; line-height: 1.4; margin-bottom: 7px; }
+    .product .price { color: var(--gold); font-size: 19px; font-weight: 700; font-variant-numeric: tabular-nums; }
+    .look { display: grid; grid-template-columns: 1fr 1fr; background: var(--paper); color: var(--ink); }
+    .look img { height: 340px; object-fit: cover; object-position: 50% 41%; }
+    .look-copy { align-self: center; padding: clamp(24px, 5vw, 64px); }
+    .look-copy h3 { font-size: clamp(25px, 4vw, 44px); line-height: 1.15; margin-bottom: 12px; }
+    .look-copy p { line-height: 1.65; }
+    .look-copy a { display: inline-block; padding: 10px 0; border-bottom: 1px solid currentColor; font-weight: 700; }
+    .look-copy a:focus-visible { outline-color: var(--ink); }
+    .drop { border-block: 1px solid var(--line); padding: 26px 0; }
+    .drop summary { cursor: pointer; padding-block: 10px; }
+    .drop p { color: #d4ccbb; line-height: 1.7; margin-bottom: 0; }
+    footer { padding: 36px 0; color: var(--muted); font-size: 13px; }
+
+    @media (max-width: 740px) {
+      .frame { width: calc(100% - 32px); }
+      .header .frame { min-height: 62px; gap: 12px; }
+      .wordmark { font-size: 29px; }
+      .nav { justify-content: flex-end; gap: 4px 13px; font-size: 13px; }
+      .hero { grid-template-columns: 1fr; margin-top: 16px; }
+      .hero-image { grid-row: 1; min-height: 0; height: clamp(230px, 66vw, 380px); }
+      .hero-copy { padding: 28px; }
+      h1 br { display: none; }
+      .entry-strip a + a { padding-left: 14px; }
+      .entry-strip a { gap: 5px; flex-direction: column; }
+      .section { margin-top: 42px; }
+      .products { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px 12px; }
+      .look { grid-template-columns: 1fr; }
+      .look img { height: 250px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+    }
+  </style>
+</head>
+<body>
+  <div class="preview">首页设计原型 · 商品和价格来自项目初始数据</div>
+  <header class="header">
+    <div class="frame">
+      <a class="wordmark" href="#top" aria-label="TIDE 首页">TIDE</a>
+      <nav class="nav" aria-label="主导航">
+        <a href="#shop">逛潮品</a>
+        <a href="#drops">限量发售</a>
+        <a href="#looks">穿搭社区</a>
+      </nav>
+    </div>
+  </header>
+  <main class="frame" id="top">
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero-copy">
+        <p class="kicker">本期穿搭专题</p>
+        <h1 id="hero-title">街头<br>叠穿</h1>
+        <p>用连帽卫衣和宽松裤装搭一身。</p>
+        <a href="#shop" class="action" data-select-style="街头">逛街头单品 <span aria-hidden="true">↗</span></a>
+      </div>
+      <div class="hero-image">
+        <img src="frontend/public/img/look/1183266.jpg" alt="身穿黄色连帽卫衣的街拍模特" fetchpriority="high">
+      </div>
+    </section>
+
+    <div class="entry-strip">
+      <a href="#drops"><strong>限量发售 ↗</strong><span>查看发售安排</span></a>
+      <a href="#looks"><strong>穿搭社区 ↗</strong><span>从街拍找搭配灵感</span></a>
+    </div>
+
+    <section class="section" id="shop" aria-labelledby="shop-title">
+      <div class="section-head">
+        <h2 id="shop-title">风格单品</h2>
+        <div class="filters" role="group" aria-label="按风格筛选">
+          <button type="button" data-style="全部" aria-pressed="true">全部</button>
+          <button type="button" data-style="街头" aria-pressed="false">街头</button>
+          <button type="button" data-style="机能" aria-pressed="false">机能</button>
+          <button type="button" data-style="国潮" aria-pressed="false">国潮</button>
+        </div>
+      </div>
+      <div class="products">
+        <article class="product" data-product-style="街头">
+          <div class="product-picture"><img src="frontend/public/img/3.png" alt="" loading="lazy"></div>
+          <p class="meta">STREETLINE · 街头</p>
+          <h3>涂鸦字母连帽卫衣</h3>
+          <span class="price">¥259</span>
+        </article>
+        <article class="product" data-product-style="机能">
+          <div class="product-picture"><img src="frontend/public/img/5.png" alt="" loading="lazy"></div>
+          <p class="meta">机能公园 · 机能</p>
+          <h3>机能工装冲锋衣</h3>
+          <span class="price">¥599</span>
+        </article>
+        <article class="product" data-product-style="街头">
+          <div class="product-picture"><img src="frontend/public/img/4.png" alt="" loading="lazy"></div>
+          <p class="meta">STREETLINE · 街头</p>
+          <h3>破洞直筒牛仔裤</h3>
+          <span class="price">¥219</span>
+        </article>
+        <article class="product" data-product-style="国潮">
+          <div class="product-picture"><img src="frontend/public/img/2.png" alt="" loading="lazy"></div>
+          <p class="meta">禾里国潮 · 国潮</p>
+          <h3>山水泼墨T恤</h3>
+          <span class="price">¥129</span>
+        </article>
+      </div>
+    </section>
+
+    <section class="section" id="looks" aria-labelledby="looks-title">
+      <div class="section-head"><h2 id="looks-title">穿搭社区</h2></div>
+      <article class="look">
+        <img src="frontend/public/img/look/2896845.jpg" alt="叠穿印花衬衫和皮质背心的街拍模特" loading="lazy">
+        <div class="look-copy">
+          <h3>用轮廓做层次</h3>
+          <p>用宽松下装平衡上身叠穿，挑一件带图案的单品做重点。</p>
+          <a href="#shop" data-select-style="街头">看同风格单品 ↗</a>
+        </div>
+      </article>
+    </section>
+
+    <section class="section drop" id="drops" aria-labelledby="drops-title">
+      <h2 id="drops-title">限量发售</h2>
+      <details>
+        <summary>查看发售卡片的展示内容</summary>
+        <p>发售卡片接入活动后，显示商品图、报名开始时间、截止时间和开奖时间。已报名的用户可以查看参与状态和结果。</p>
+      </details>
+    </section>
+    <footer><a href="#top">返回顶部 ↑</a></footer>
+  </main>
+
+  <script>
+    const filterButtons = document.querySelectorAll('[data-style]');
+    const products = document.querySelectorAll('[data-product-style]');
+
+    function selectStyle(style) {
+      for (const button of filterButtons) {
+        button.setAttribute('aria-pressed', String(button.dataset.style === style));
+      }
+
+      for (const product of products) {
+        product.hidden = style !== '全部' && product.dataset.productStyle !== style;
+      }
+    }
+
+    for (const button of filterButtons) {
+      button.addEventListener('click', () => selectStyle(button.dataset.style));
+    }
+
+    for (const link of document.querySelectorAll('[data-select-style]')) {
+      link.addEventListener('click', () => selectStyle(link.dataset.selectStyle));
+    }
+  </script>
+</body>
+</html>

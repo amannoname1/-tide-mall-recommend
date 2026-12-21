@@ -1,0 +1,44 @@
+# ===================== 依赖与构建产物 =====================
+node_modules/
+frontend/node_modules/
+frontend/dist/
+esbuild/
+.esbuild-tmp/
+
+backend/**/target/
+.m2repo/
+
+# ===================== IDE =====================
+.idea/
+.vscode/
+*.iml
+*.ipr
+*.iws
+
+# ===================== 本地密钥与配置 =====================
+# 真实密钥一律走环境变量或本文件，绝不提交
+sms-env.ps1
+.env
+.env.local
+*.env.local
+
+# ===================== 运行日志与临时文件 =====================
+*.log
+*.txt
+!requirements*.txt
+*.rdb
+dump.rdb
+*.pid
+*.tmp
+*.bak
+
+# ===================== 本地数据与截图 =====================
+.shots/
+vidframes/
+__pycache__/
+*.pyc
+
+# ===================== 系统文件 =====================
+Thumbs.db
+Desktop.ini
+.DS_Store

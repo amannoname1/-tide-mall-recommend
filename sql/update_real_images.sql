@@ -1,0 +1,26 @@
+USE tide_mall;
+
+UPDATE t_product SET name='复古红黑格纹衬衫', style_tag='复古', category='上衣', subtitle='法兰绒面料 / 宽松版型', image='/img/1.png' WHERE id=1;
+UPDATE t_product SET name='经典蓝黑格纹衬衫', style_tag='国潮', category='上衣', subtitle='免烫抗皱 / 商务休闲', image='/img/2.png' WHERE id=2;
+UPDATE t_product SET name='日系蓝绿格纹衬衫', style_tag='日系', category='上衣', subtitle='纯棉磨毛 / 落肩剪裁', image='/img/3.png' WHERE id=3;
+UPDATE t_product SET name='日系碎花短袖衬衫', style_tag='日系', category='上衣', subtitle='热带印花 / 古巴领', image='/img/4.png' WHERE id=4;
+UPDATE t_product SET name='极简纯白V领T恤', style_tag='极简', category='上衣', subtitle='精梳棉 / 修身剪裁', image='/img/5.png' WHERE id=5;
+UPDATE t_product SET name='街头红色V领T恤', style_tag='街头', category='上衣', subtitle='高饱和染色 / 弹力面料', image='/img/6.png' WHERE id=6;
+UPDATE t_product SET name='机能黑白插肩T恤', style_tag='机能', category='上衣', subtitle='插肩袖 / 速干透气', image='/img/7.png' WHERE id=7;
+UPDATE t_product SET name='复古字母印花T恤', style_tag='复古', category='上衣', subtitle='水洗做旧 / 宽松落肩', image='/img/8.png' WHERE id=8;
+UPDATE t_product SET name='极简白色运动T恤', style_tag='极简', category='上衣', subtitle='吸湿排汗 / 运动短袖', image='/img/9.png' WHERE id=9;
+UPDATE t_product SET name='机能卡其工装夹克', style_tag='机能', category='上衣', subtitle='多口袋 / 防风立领', image='/img/10.png' WHERE id=10;
+UPDATE t_product SET name='机能紫色冲锋衣', style_tag='机能', category='上衣', subtitle='三合一 / 防风防泼水', image='/img/11.png' WHERE id=11;
+UPDATE t_product SET name='街头酷黑连帽外套', style_tag='街头', category='上衣', subtitle='人造皮 / 拉链连帽', image='/img/12.png' WHERE id=12;
+UPDATE t_product SET name='日系藏蓝长风衣', style_tag='日系', category='上衣', subtitle='中长款 / 防风保暖', image='/img/13.png' WHERE id=13;
+UPDATE t_product SET name='国潮红黑篮球鞋', style_tag='国潮', category='鞋履', subtitle='高帮 / 复古AJ配色', image='/img/14.png' WHERE id=14;
+UPDATE t_product SET name='复古白绿运动鞋', style_tag='复古', category='鞋履', subtitle='棒球钉鞋 / 经典白绿', image='/img/15.png' WHERE id=15;
+UPDATE t_product SET name='未来感撞色球鞋', style_tag='未来感', category='鞋履', subtitle='黄蓝撞色 / 老爹鞋', image='/img/16.png' WHERE id=16;
+UPDATE t_product SET name='极简白红休闲鞋', style_tag='极简', category='鞋履', subtitle='低帮板鞋 / 百搭小白鞋', image='/img/17.png' WHERE id=17;
+UPDATE t_product SET name='街头白红厚底鞋', style_tag='街头', category='鞋履', subtitle='增高厚底 / 街头风', image='/img/18.png' WHERE id=18;
+UPDATE t_product SET name='机能深蓝手提包', style_tag='机能', category='配饰', subtitle='大容量 / 通勤手提', image='/img/19.png' WHERE id=19;
+UPDATE t_product SET name='复古棕色真皮包', style_tag='复古', category='配饰', subtitle='头层牛皮 / 复古棕', image='/img/20.png' WHERE id=20;
+UPDATE t_product SET name='极简黑色方型包', style_tag='极简', category='配饰', subtitle='简约线条 / 硬挺包型', image='/img/21.png' WHERE id=21;
+UPDATE t_product SET name='日系白色双肩包', style_tag='日系', category='配饰', subtitle='仿皮材质 / 大容量', image='/img/22.png' WHERE id=22;
+UPDATE t_product SET name='复古黑框墨镜', style_tag='复古', category='配饰', subtitle='经典方框 / UV400', image='/img/23.png' WHERE id=23;
+UPDATE t_product SET name='未来感银白墨镜', style_tag='未来感', category='配饰', subtitle='一体式镜片 / 反射银', image='/img/24.png' WHERE id=24;

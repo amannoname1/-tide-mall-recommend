@@ -1,0 +1,76 @@
+server:
+  port: 8081
+
+spring:
+  application:
+    name: tide-user
+  cloud:
+    nacos:
+      discovery:
+        server-addr: ${NACOS_ADDR:localhost:8848}
+        # 默认关闭注册：避免未部署 Nacos 时客户端每 3 秒重连刷屏 ERROR 日志。
+        # 需要演示服务发现时用 NACOS_ENABLED=true 打开。
+        register-enabled: ${NACOS_ENABLED:false}
+        enabled: ${NACOS_ENABLED:false}
+        # Nacos 未就绪时不阻断启动
+        fail-fast: false
+  datasource:
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    url: ${MYSQL_URL:jdbc:mysql://localhost:3306/tide_mall?useUnicode=true&characterEncoding=utf8&serverTimezone=Asia/Shanghai&useSSL=false&allowPublicKeyRetrieval=true}
+    username: ${MYSQL_USERNAME:root}
+    password: ${MYSQL_PASSWORD:123456}
+  data:
+    redis:
+      host: ${REDIS_HOST:localhost}
+      port: ${REDIS_PORT:6379}
+      database: ${REDIS_DB:0}
+      timeout: 3000ms
+      lettuce:
+        pool:
+          max-active: 16
+          max-idle: 8
+          min-idle: 2
+
+mybatis-plus:
+  configuration:
+    map-underscore-to-camel-case: true
+    log-impl: ${MYBATIS_LOG_IMPL:org.apache.ibatis.logging.nologging.NoLoggingImpl}
+  global-config:
+    db-config:
+      id-type: auto
+
+# JWT 密钥：必须与 tide-gateway 的 jwt.secret 完全一致，否则网关校验全部 401
+jwt:
+  secret: ${JWT_SECRET:tide-mall-jwt-secret-key-2026-springcloud-recommend}
+
+# 短信验证码登录
+# ------------------------------------------------------------
+# 未配置 AccessKey 时自动降级为【本地模拟】：验证码打印到日志并在接口响应中回传，
+# 便于答辩演示。填写以下三项后即切换为真实短信（阿里云 Dysmsapi）。
+sms:
+  enabled: ${SMS_ENABLED:false}
+  access-key-id: ${SMS_ACCESS_KEY_ID:}
+  access-key-secret: ${SMS_ACCESS_KEY_SECRET:}
+  # 短信签名（需在阿里云控制台审核通过）
+  sign-name: ${SMS_SIGN_NAME:TIDE潮牌}
+  # 短信模板 CODE，模板内容形如：您的验证码为${code}，5分钟内有效。
+  template-code: ${SMS_TEMPLATE_CODE:}
+  # 模板中验证码的变量名
+  template-param-name: ${SMS_TEMPLATE_PARAM_NAME:code}
+  endpoint: ${SMS_ENDPOINT:https://dysmsapi.aliyuncs.com}
+  # 验证码有效期（秒）
+  code-ttl-seconds: 300
+  # 同一手机号重发间隔（秒）
+  resend-interval-seconds: 60
+  # 同一手机号每日发送上限
+  daily-limit: 10
+  # 单个验证码最多允许输错的次数（超过即作废）
+  max-verify-attempts: 5
+
+# DeepSeek AI配置：通过环境变量 DEEPSEEK_API_KEY 注入，未配置时 AI 助手自动降级
+deepseek:
+  api-key: ${DEEPSEEK_API_KEY:}
+  endpoint: ${DEEPSEEK_ENDPOINT:https://api.deepseek.com/chat/completions}
+  model: ${DEEPSEEK_MODEL:deepseek-chat}
+  # 单次调用超时（毫秒），避免大模型慢响应拖垮网关线程池
+  timeout-ms: ${DEEPSEEK_TIMEOUT_MS:20000}

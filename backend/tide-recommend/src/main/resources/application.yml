@@ -1,0 +1,60 @@
+server:
+  port: 8084
+
+spring:
+  application:
+    name: tide-recommend
+  cloud:
+    nacos:
+      discovery:
+        server-addr: ${NACOS_ADDR:localhost:8848}
+        # 默认关闭注册：本机/答辩环境通常不部署 Nacos，若开启客户端会每 3 秒
+        # 反复重连并打印大量 ERROR 堆栈，既刷屏又掩盖真正的业务日志。
+        # 需要演示服务发现时，用 NACOS_ENABLED=true 打开即可。
+        register-enabled: ${NACOS_ENABLED:false}
+        enabled: ${NACOS_ENABLED:false}
+        # Nacos 未就绪时不阻断启动
+        fail-fast: false
+    openfeign:
+      # 启用熔断降级：tide-product 不可用时可走 FallbackFactory
+      circuitbreaker:
+        enabled: true
+      client:
+        config:
+          default:
+            connect-timeout: 3000
+            read-timeout: 5000
+  datasource:
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    url: ${MYSQL_URL:jdbc:mysql://localhost:3306/tide_mall?useUnicode=true&characterEncoding=utf8&serverTimezone=Asia/Shanghai&useSSL=false&allowPublicKeyRetrieval=true}
+    username: ${MYSQL_USERNAME:root}
+    password: ${MYSQL_PASSWORD:123456}
+  data:
+    redis:
+      host: ${REDIS_HOST:localhost}
+      port: ${REDIS_PORT:6379}
+      database: ${REDIS_DB:0}
+      timeout: 3000ms
+      lettuce:
+        pool:
+          max-active: 16
+          max-idle: 8
+          min-idle: 2
+
+mybatis-plus:
+  configuration:
+    map-underscore-to-camel-case: true
+    log-impl: ${MYBATIS_LOG_IMPL:org.apache.ibatis.logging.nologging.NoLoggingImpl}
+  global-config:
+    db-config:
+      id-type: auto
+
+# ItemCF 离线预计算配置
+recommend:
+  precompute:
+    # 统计最近 N 天的用户行为，0 表示不限时间窗口
+    days-window: 90
+    # 启动时若相似度矩阵为空则自动预计算一次
+    on-startup: true
+    # 每日凌晨 3 点重算
+    cron: "0 0 3 * * ?"
